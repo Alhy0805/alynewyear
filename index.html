@@ -331,7 +331,7 @@
     <main id="main-content" hidden>
       <h1>Happy New Year Aly</h1>
       <p class="intro">An animated flower, rendered in ASCII for you:>.</p>
-      <video controls autoplay loop muted playsinline>
+      <video autoplay loop muted playsinline>
         <source src="bloom/bloom3d.mp4" type="video/mp4">
         Your browser does not support HTML video.
       </video>
@@ -356,6 +356,8 @@ I'm not asking for much, you have my word" you really handled that really well h
       </section>
     </main>
     <script>
+      const flowerVideo = document.querySelector("video");
+      flowerVideo.playbackRate = 0.75;
       const music = document.querySelector("#background-music");
       const musicStatus = document.querySelector("#music-status");
       const note = document.querySelector(".note");
