@@ -22,6 +22,76 @@
         box-sizing: border-box;
       }
 
+      .landing {
+        width: min(100%, 620px);
+        padding: clamp(2rem, 8vw, 4rem);
+        box-sizing: border-box;
+        border: 1px solid #ffffff1c;
+        border-radius: 1.5rem;
+        background:
+          radial-gradient(ellipse at 50% 0%, #30233c 0%, transparent 65%),
+          linear-gradient(145deg, #171520, #0d1117);
+        text-align: center;
+        box-shadow: 0 1.5rem 5rem #0008;
+      }
+
+      .landing-kicker {
+        margin: 0 0 1rem;
+        color: #b4eedc;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+
+      .landing h1 {
+        margin-bottom: 1rem;
+      }
+
+      .landing-copy {
+        max-width: 38ch;
+        margin: 0 auto 2rem;
+        color: #c7bddb;
+        line-height: 1.7;
+      }
+
+      .enter-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        min-height: 3.25rem;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid #d7b6ff66;
+        border-radius: 999px;
+        background: linear-gradient(110deg, #d6adff, #a4e5cf);
+        color: #17141e;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 0.5rem 2rem #c4a4ff25;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .enter-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.75rem 2.5rem #c4a4ff45;
+      }
+
+      .enter-button:focus-visible {
+        outline: 3px solid #d5bdff;
+        outline-offset: 4px;
+      }
+
+      .enter-button svg {
+        width: 1rem;
+        height: 1rem;
+        fill: currentColor;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
       main {
         width: min(100%, 960px);
         text-align: center;
@@ -113,58 +183,9 @@
         box-shadow: 0 1.5rem 5rem #0008;
       }
 
-      .music-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-top: 1.25rem;
-        padding: 0.65rem 1.15rem 0.65rem 0.7rem;
-        border: 1px solid #ffffff2b;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #29243a, #1d302d);
-        color: #f8f3ff;
-        font: inherit;
-        font-weight: 600;
-        cursor: pointer;
-        box-shadow: 0 0.5rem 2rem #0005;
-        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-      }
-
-      .music-toggle:hover {
-        transform: translateY(-2px);
-        border-color: #c9a7ff99;
-        box-shadow: 0 0.75rem 2.5rem #0007;
-      }
-
-      .music-toggle:focus-visible {
-        outline: 3px solid #d5bdff;
-        outline-offset: 4px;
-      }
-
-      .music-icon {
-        display: grid;
-        width: 2.25rem;
-        height: 2.25rem;
-        place-items: center;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #d6adff, #a4e5cf);
-        color: #17141e;
-      }
-
-      .music-icon svg {
-        width: 1rem;
-        height: 1rem;
-        fill: currentColor;
-      }
-
-      .music-toggle[aria-pressed="true"] .play-icon,
-      .music-toggle[aria-pressed="false"] .pause-icon {
-        display: none;
-      }
-
       #music-status {
         min-height: 1.5em;
-        margin: 0.6rem 0 0;
+        margin: 0;
         color: #d3c4e8;
         font-size: 0.9rem;
       }
@@ -265,7 +286,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .music-toggle {
+        .enter-button {
           transition: none;
         }
 
@@ -298,20 +319,22 @@
     </style>
   </head>
   <body>
-    <main>
+    <section class="landing" id="landing" aria-labelledby="landing-title">
+      <p class="landing-kicker">A little something for you</p>
+      <h1 id="landing-title">Happy New Year Aly</h1>
+      <p class="landing-copy">A small New Year surprise, with a song and a flower made just for you.</p>
+      <button class="enter-button" id="enter-button" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></svg>
+        Open your surprise
+      </button>
+    </section>
+    <main id="main-content" hidden>
       <h1>Happy New Year Aly</h1>
       <p class="intro">An animated flower, rendered in ASCII for you:>.</p>
       <video controls autoplay loop muted playsinline>
         <source src="bloom/bloom3d.mp4" type="video/mp4">
         Your browser does not support HTML video.
       </video>
-      <button class="music-toggle" id="music-toggle" type="button" aria-label="Play music" aria-pressed="false">
-        <span class="music-icon" aria-hidden="true">
-          <svg class="play-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></svg>
-          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"></path></svg>
-        </span>
-        <span id="music-label">Play music</span>
-      </button>
       <p id="music-status" role="status" aria-live="polite"></p>
       <audio id="background-music" preload="metadata">
         <source src="assets/The%20Ridleys%20-%20Meaningful%20Silence%20%28Lyrics%29.mp3" type="audio/mpeg">
@@ -324,7 +347,7 @@
 You don't have to pretend when you're with me. 'Cause in the end
 I'm still your friend" and thank you for being real and showing the real you.</p>
         <p>im really glad because i met you in a very random night, one thing that i havent said is that i was broken that time, and tho madami akong request songs na dimo pa nakanta (hmmp) ur voice keeps me calm.</p>
-        <p>for the past 7 months of knowing you, gives me a great time with you especially when we are singing and playing and also knowing your dogs, family members and favourite things such as Caramel Macchiato and Ampalaya(napapakain narin ako eh...seriously HUHU ofcoursse mag linis).</p>
+        <p>for the past 7 months of knowing you, gives me a great time with you especially when we are singing and playing and also knowing your dogs, family members and favourite things such as Caramel Macchiato and Ampalaya(napapakain narin ako eh...seriously HUHU of course mag linis).</p>
         <p>sana for the next year that we have we will all spend it gladly and just remember that you are not alone there is always ali for you...waiting beside you. well, even tho "You told me
 You're afraid that I would get hurt
 Well don't you worry
@@ -334,11 +357,12 @@ I'm not asking for much, you have my word" you really handled that really well h
     </main>
     <script>
       const music = document.querySelector("#background-music");
-      const musicToggle = document.querySelector("#music-toggle");
-      const musicLabel = document.querySelector("#music-label");
       const musicStatus = document.querySelector("#music-status");
       const note = document.querySelector(".note");
       const musicStartSeconds = 32;
+      const landing = document.querySelector("#landing");
+      const mainContent = document.querySelector("#main-content");
+      const enterButton = document.querySelector("#enter-button");
 
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
         let wordIndex = 0;
@@ -373,71 +397,26 @@ I'm not asking for much, you have my word" you really handled that really well h
         note.classList.add("is-visible");
       }
 
-      function updateMusicButton(isPlaying) {
-        musicToggle.setAttribute("aria-pressed", String(isPlaying));
-        musicToggle.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
-        musicLabel.textContent = isPlaying ? "Pause music" : "Play music";
-      }
-
-      function ensureMusicMetadata() {
-        if (music.readyState >= HTMLMediaElement.HAVE_METADATA) {
-          return Promise.resolve();
-        }
-
-        return new Promise((resolve, reject) => {
-          const cleanUp = () => {
-            music.removeEventListener("loadedmetadata", onLoaded);
-            music.removeEventListener("error", onError);
-          };
-          const onLoaded = () => {
-            cleanUp();
-            resolve();
-          };
-          const onError = () => {
-            cleanUp();
-            reject(new Error("Could not load music metadata."));
-          };
-
-          music.addEventListener("loadedmetadata", onLoaded);
-          music.addEventListener("error", onError);
-          music.load();
-        });
-      }
-
-      musicToggle.addEventListener("click", async () => {
+      enterButton.addEventListener("click", () => {
+        landing.hidden = true;
+        mainContent.hidden = false;
         musicStatus.textContent = "";
-        if (!music.paused) {
-          music.pause();
-          updateMusicButton(false);
-          return;
-        }
 
-        try {
-          await ensureMusicMetadata();
-          if (music.duration <= musicStartSeconds) {
-            musicStatus.textContent = "This track is too short to skip the first 32 seconds.";
-            return;
-          }
-          if (music.currentTime < musicStartSeconds) {
+        music.play().then(() => {
+          if (music.duration > musicStartSeconds && music.currentTime < musicStartSeconds) {
             music.currentTime = musicStartSeconds;
           }
-          await music.play();
-          updateMusicButton(true);
-        } catch {
+        }).catch(() => {
           musicStatus.textContent = "Music couldn't start. Check the audio file and try again.";
-          updateMusicButton(false);
-        }
+        });
       });
 
-      music.addEventListener("pause", () => updateMusicButton(false));
-      music.addEventListener("play", () => updateMusicButton(true));
       music.addEventListener("ended", async () => {
         music.currentTime = musicStartSeconds;
         try {
           await music.play();
         } catch {
-          musicStatus.textContent = "Music ended. Tap Play music to start it again.";
-          updateMusicButton(false);
+          musicStatus.textContent = "Music ended and couldn't restart. Reload the page to try again.";
         }
       });
       music.addEventListener("error", () => {
